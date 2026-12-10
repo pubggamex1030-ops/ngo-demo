@@ -1,0 +1,182 @@
+/* Shared base for all alternative designs (themes). Each theme sets the variables below on body.theme-<name>. */
+body[class*="theme-"]:not(.theme-classic){
+  --th-p:#1f8a5b; --th-pd:#11593a; --th-acc:#ffc83d; --th-ink:#173226; --th-mut:#5c7268; --th-bg:#fff; --th-soft:#f2f8f4; --th-line:#e3ebe6;
+  --th-hf:'Mukta',sans-serif; --th-bf:'Mukta',sans-serif; --th-r:18px;
+}
+/* map the old script variables to the theme, so inner pages (about, projects, gallery, contact ...) follow the design */
+body[class*="theme-"]:not(.theme-classic){
+  --primary:var(--th-p); --primary-dark:var(--th-pd); --highlight:var(--th-acc); --accent:var(--th-acc); --bg-soft:var(--th-soft);
+  --rt-red:var(--th-p); --rt-red-dark:var(--th-pd); --rt-ink:var(--th-ink); --rt-muted:var(--th-mut); --rt-line:var(--th-line); --rt-tint:var(--th-soft); --rt-gold:var(--th-acc);
+  --rt-head:var(--th-hf); --rt-body:var(--th-bf); --rt-r:var(--th-r);
+  --sw-navy:var(--th-p); --sw-navy-dark:var(--th-pd); --sw-red:var(--th-acc); --sw-red-dark:var(--th-pd); --sw-saffron:var(--th-acc); --sw-green:var(--th-p); --sw-cream:var(--th-soft);
+  font-family:var(--th-bf); color:var(--th-ink); background:var(--th-bg);
+}
+body[class*="theme-"]:not(.theme-classic) h1,body[class*="theme-"]:not(.theme-classic) h2,body[class*="theme-"]:not(.theme-classic) h3,
+body[class*="theme-"]:not(.theme-classic) h4,body[class*="theme-"]:not(.theme-classic) h5{font-family:var(--th-hf);text-transform:none;letter-spacing:normal}
+body[class*="theme-"]:not(.theme-classic) .ab-banner{background:linear-gradient(120deg,var(--th-pd),var(--th-p))}
+body[class*="theme-"]:not(.theme-classic) .ab-banner::after{background:var(--th-acc)}
+body[class*="theme-"]:not(.theme-classic) .btn-primary,body[class*="theme-"]:not(.theme-classic) .btn-accent{background:var(--th-p);border-color:var(--th-p);color:#fff}
+body[class*="theme-"]:not(.theme-classic) .sw-btn-navy{background:var(--th-p)}
+body[class*="theme-"]:not(.theme-classic) .sw-btn-red{background:var(--th-acc);color:var(--th-ink)}
+body[class*="theme-"]:not(.theme-classic) a{color:inherit}
+body[class*="theme-"]:not(.theme-classic) .whatsapp-float{z-index:900}
+body[class*="theme-"]:not(.theme-classic) img{max-width:100%}
+
+.th-wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.th-lang{display:inline-flex;align-items:center;gap:6px;font-size:13px}
+.th-lang select{border:1px solid currentColor;background:transparent;color:inherit;border-radius:20px;padding:3px 8px;font:inherit;font-size:13px;max-width:120px}
+.th-lang select option{color:#222}
+.th-burger{display:none;background:none;border:0;padding:8px;cursor:pointer;color:inherit}
+.th-burger span{display:block;width:24px;height:2px;background:currentColor;margin:5px 0;border-radius:2px}
+.th-rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.th-rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.th-rv{opacity:1;transform:none;transition:none}}
+
+/* plan extras (news / donate / membership) shown by Standard and Premium */
+.th-x{padding:80px 0}
+.th-x h2{font-size:clamp(28px,3.4vw,42px);margin:0 0 10px}
+.th-x .th-sub{color:var(--th-mut);margin:0 0 34px}
+.th-news{display:grid;grid-template-columns:2fr 1fr;gap:26px}
+.th-news-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.th-nc{background:#fff;border:1px solid var(--th-line);border-radius:var(--th-r);overflow:hidden;color:var(--th-ink);text-decoration:none;transition:.3s}
+.th-nc:hover{transform:translateY(-5px);box-shadow:0 20px 40px -24px rgba(0,0,0,.35)}
+.th-nc img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.th-nc div{padding:16px 18px}
+.th-nc small{color:var(--th-p);font-weight:700}
+.th-nc h3{font-size:18px;margin:4px 0 0;line-height:1.35}
+.th-notice{background:var(--th-pd);color:#fff;border-radius:var(--th-r);padding:24px}
+.th-notice h3{color:#fff;font-size:20px;margin:0 0 14px}
+.th-notice ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.th-notice li{border-left:3px solid var(--th-acc);padding-left:12px;font-size:15px}
+.th-notice li small{display:block;opacity:.75;font-size:12.5px}
+.th-band{background:linear-gradient(120deg,var(--th-pd),var(--th-p));color:#fff;padding:60px 0}
+.th-band .th-wrap{display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.th-band h2{color:#fff;font-size:clamp(26px,3vw,38px);margin:0 0 6px}
+.th-band p{margin:0;opacity:.9;max-width:640px}
+.th-band .th-btn{background:var(--th-acc);color:var(--th-ink)}
+.th-btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:40px;font-weight:700;text-decoration:none;border:0;cursor:pointer;transition:.2s}
+.th-btn:hover{transform:translateY(-2px)}
+.th-plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.th-plan{background:#fff;border:1px solid var(--th-line);border-radius:var(--th-r);padding:24px;text-align:center;border-top:5px solid var(--th-p)}
+.th-plan h3{font-size:20px;margin:0 0 6px}
+.th-plan .fee{font-size:26px;font-weight:800;color:var(--th-p)}
+.th-plan .val{color:var(--th-mut);font-size:14px;margin-bottom:14px}
+.th-plan .th-btn{background:var(--th-p);color:#fff;padding:10px 20px}
+.th-camps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.th-camp{background:#fff;border:1px solid var(--th-line);border-radius:var(--th-r);overflow:hidden}
+.th-camp img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.th-camp div{padding:16px 18px}
+.th-camp h3{font-size:18px;margin:0 0 10px}
+.th-bar{height:8px;border-radius:8px;background:var(--th-line);overflow:hidden}
+.th-bar i{display:block;height:100%;background:var(--th-p)}
+.th-camp small{display:block;margin-top:8px;color:var(--th-mut)}
+@media (max-width:900px){.th-news{grid-template-columns:1fr}}
+
+/* lightbox + slider base (all designs) */
+.th-lb{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:30px;cursor:zoom-out}
+.th-lb.on{display:flex;animation:th-fade .25s ease}
+.th-lb img{max-width:100%;max-height:90vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.th-lb button{position:absolute;top:14px;right:20px;background:none;border:0;color:#fff;font-size:42px;line-height:1;cursor:pointer}
+@keyframes th-fade{from{opacity:0}to{opacity:1}}
+.th-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+.th-slide.on{opacity:1}
+.th-slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 7s ease-out}
+.th-slide.on img{transform:scale(1)}
+@media (prefers-reduced-motion:reduce){.th-slide img{transition:none;transform:none}}
+
+/* white headings on dark plan blocks win over each design's heading colour */
+body .th-band h2,body .th-notice h3{color:#fff}
+
+/* menu words never break into two lines (English translation is longer) */
+[data-th-header] nav a{white-space:nowrap}
+/* logo icon (no logo uploaded): icon instead of letters, never translated */
+.th-mark span{font-size:.92em;line-height:1}
+
+/* ===== contact forms: icon fields + header (all designs, 2026-12-09) ===== */
+.th-iform{position:relative;overflow:hidden}
+.th-iform::before{content:"";position:absolute;right:-70px;top:-70px;width:200px;height:200px;border-radius:50%;background:var(--th-p);opacity:.07;pointer-events:none}
+.th-iform::after{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:linear-gradient(90deg,var(--th-p),var(--th-acc));pointer-events:none}
+.th-form-hd{display:flex;align-items:center;gap:14px;margin-bottom:6px;position:relative}
+.th-form-hd>i{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:21px;color:#fff;background:linear-gradient(135deg,var(--th-p),var(--th-acc));box-shadow:0 12px 22px -12px var(--th-p);flex:none;animation:th-wiggle 4s ease-in-out infinite}
+.th-form-hd b{display:block;font-family:var(--th-hf);font-size:21px;line-height:1.2;color:var(--th-ink)}
+.th-form-hd small{display:block;font-size:14px;color:var(--th-mut);margin-top:2px}
+@keyframes th-wiggle{0%,80%,100%{transform:none}85%{transform:rotate(-10deg)}90%{transform:rotate(8deg)}95%{transform:rotate(-4deg)}}
+.th-iform .th-fi{position:relative;display:block;font-size:16px;font-weight:400;margin:0;letter-spacing:0;text-transform:none}
+.th-iform .th-fi>i{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:15px;color:var(--th-p);opacity:.55;pointer-events:none;transition:color .25s,opacity .25s,transform .25s;z-index:1}
+.th-iform .th-fi.th-fi-ta>i{top:17px;transform:none}
+.th-iform .th-fi input,.th-iform .th-fi textarea{padding-left:46px !important;margin-top:0 !important;transition:border-color .25s,box-shadow .25s,background .25s,transform .25s}
+.th-iform .th-fi:focus-within>i{opacity:1;color:var(--th-acc);transform:translateY(-50%) scale(1.15)}
+.th-iform .th-fi.th-fi-ta:focus-within>i{transform:scale(1.15)}
+.th-iform .th-fi input:focus,.th-iform .th-fi textarea:focus{background:#fff !important;transform:translateY(-1px);box-shadow:0 10px 24px -16px var(--th-p),0 0 0 4px color-mix(in srgb,var(--th-p) 14%,transparent) !important}
+.th-iform .th-fi input:hover,.th-iform .th-fi textarea:hover{border-color:color-mix(in srgb,var(--th-p) 45%,transparent)}
+.th-iform textarea{resize:vertical;min-height:120px}
+.th-iform button[type=submit]{position:relative;overflow:hidden}
+.th-iform button[type=submit]::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .7s}
+.th-iform button[type=submit]:hover::after{left:120%}
+.th-iform button[type=submit]:hover i{transform:translate(3px,-3px)}
+.th-iform button[type=submit] i{transition:transform .3s}
+
+/* ===== header dropdown menus (all designs, 2026-12-09) ===== */
+.th-dd{position:relative;display:flex;align-items:center}
+.th-dd>a{display:inline-flex !important;align-items:center;gap:6px}
+.th-dd-car{font-size:10px;opacity:.65;transition:transform .25s}
+.th-dd:hover .th-dd-car,.th-dd:focus-within .th-dd-car{transform:rotate(180deg)}
+.th-dd-menu{position:absolute;top:100%;left:50%;min-width:220px;margin-top:10px;padding:8px;background:#fff;border-radius:16px;border:1px solid rgba(0,0,0,.06);
+  box-shadow:0 24px 48px -18px rgba(15,23,42,.35);opacity:0;visibility:hidden;transform:translate(-50%,8px);transition:opacity .22s,transform .22s,visibility .22s;z-index:1200;display:flex;flex-direction:column}
+.th-dd-menu::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.th-dd-menu::after{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;background:#fff;border-left:1px solid rgba(0,0,0,.06);border-top:1px solid rgba(0,0,0,.06);transform:translateX(-50%) rotate(45deg)}
+.th-dd:hover>.th-dd-menu,.th-dd:focus-within>.th-dd-menu{opacity:1;visibility:visible;transform:translate(-50%,0)}
+body header[data-th-header] .th-dd .th-dd-menu a{display:flex !important;align-items:center;gap:10px;padding:10px 14px !important;margin:0;border-radius:10px !important;border:0 !important;
+  color:var(--th-ink) !important;background:transparent !important;font-size:15px;font-weight:500;white-space:nowrap;text-decoration:none !important;transition:background .2s,color .2s,padding .2s}
+body header[data-th-header] .th-dd .th-dd-menu a::before{content:"";position:static !important;display:block;width:6px;height:6px;margin:0 !important;border-radius:50%;background:var(--th-acc);opacity:.5;flex:none;transition:transform .2s,opacity .2s;top:auto;left:auto}
+body header[data-th-header] .th-dd .th-dd-menu a::after{display:none !important}
+body header[data-th-header] .th-dd .th-dd-menu a:hover,body header[data-th-header] .th-dd .th-dd-menu a.on{background:var(--th-soft,#f4f4f5) !important;color:var(--th-p) !important;padding-left:18px !important}
+body header[data-th-header] .th-dd .th-dd-menu a:hover::before,body header[data-th-header] .th-dd .th-dd-menu a.on::before{opacity:1;transform:scale(1.4)}
+/* mobile: burger menu open -> sub links listed under their parent */
+body header[data-th-header].open .th-dd{display:block}
+body header[data-th-header].open .th-dd>a{display:flex !important;width:100%}
+body header[data-th-header].open .th-dd-car{display:none}
+body header[data-th-header].open .th-dd-menu{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;margin:0 0 6px;padding:2px 0 2px 14px;min-width:0;background:transparent}
+body header[data-th-header].open .th-dd-menu::before,body header[data-th-header].open .th-dd-menu::after{display:none}
+body header[data-th-header].open .th-dd .th-dd-menu a{font-size:14.5px;padding:8px 10px !important}
+
+/* ===== 8k forms fix (2026-12-10): fields were unstyled + no grid → scattered ===== */
+.ar-form,.sa-form,.sk-form,.mm-form,.pg-form{display:grid;gap:14px;align-content:start}
+.ar-form .th-fi input,.ar-form .th-fi textarea,.sa-form .th-fi input,.sa-form .th-fi textarea,.sk-form .th-fi input,.sk-form .th-fi textarea,
+.mm-form .th-fi input,.mm-form .th-fi textarea,.pg-form .th-fi input,.pg-form .th-fi textarea{
+  display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.5;color:var(--th-ink);padding:13px 16px;
+  border:1.5px solid var(--th-line);border-radius:12px;background:#fff;outline:none}
+.ar-form .th-fi input::placeholder,.ar-form textarea::placeholder,.sa-form ::placeholder,.sk-form ::placeholder,.mm-form ::placeholder,.pg-form ::placeholder{color:var(--th-mut);opacity:.85}
+.ar-form .th-fi input:focus,.ar-form .th-fi textarea:focus,.sa-form .th-fi input:focus,.sa-form .th-fi textarea:focus,.sk-form .th-fi input:focus,.sk-form .th-fi textarea:focus,
+.mm-form .th-fi input:focus,.mm-form .th-fi textarea:focus,.pg-form .th-fi input:focus,.pg-form .th-fi textarea:focus{border-color:var(--th-p)}
+.ar-f2,.sa-f2,.sk-f2,.mm-f2,.pg-f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ar-consent,.sa-consent,.sk-consent,.mm-consent,.pg-consent{align-items:flex-start;cursor:pointer}
+.ar-consent input,.sa-consent input,.sk-consent input,.mm-consent input,.pg-consent input{width:17px;height:17px;margin:3px 0 0;flex:none;accent-color:var(--th-p)}
+.ar-form .th-form-hd,.sa-form .th-form-hd,.sk-form .th-form-hd,.mm-form .th-form-hd,.pg-form .th-form-hd{margin-bottom:8px}
+/* per design look */
+.ar-form .th-fi input,.ar-form .th-fi textarea{background:#fffdf8;border-radius:10px}
+.sk-form .th-fi input,.sk-form .th-fi textarea{border:2px solid var(--th-ink);border-radius:2px}
+.sk-form .th-fi input:focus,.sk-form .th-fi textarea:focus{box-shadow:4px 4px 0 var(--th-p) !important}
+.mm-form{border-radius:28px}
+.mm-form .th-fi input,.mm-form .th-fi textarea{border-radius:18px;background:#fff8fb}
+.pg-form{border-radius:22px;border:1px solid var(--th-line)}
+.pg-form .th-fi input,.pg-form .th-fi textarea{background:#faf8ff}
+@media (max-width:560px){.ar-f2,.sa-f2,.sk-f2,.mm-f2,.pg-f2{grid-template-columns:1fr}.ar-form,.pg-form,.sk-form{padding:24px 18px}}
+
+/* ===== membership band (about/home): heading + button text were invisible on themes ===== */
+body[class*="theme-"]:not(.theme-classic) .rt-join h2{color:#fff !important}
+body[class*="theme-"]:not(.theme-classic) .rt-join p{color:rgba(255,255,255,.92) !important}
+body[class*="theme-"]:not(.theme-classic) .rt-join{background:linear-gradient(120deg,var(--th-pd),var(--th-p)) !important;border-radius:calc(var(--th-r,8px) + 8px);padding:40px 44px}
+body[class*="theme-"]:not(.theme-classic) .rt-join .rt-btn-light{background:#fff !important;color:var(--th-pd) !important;font-weight:700;display:inline-flex;align-items:center;gap:9px;padding:13px 26px;border-radius:40px;text-decoration:none}
+body[class*="theme-"]:not(.theme-classic) .rt-join .rt-btn-light:hover{color:var(--th-p) !important;transform:translateY(-2px)}
+.mm-form{background:#fff7fb;padding:30px;border:1px solid var(--th-line)}
+.mm-form .th-fi input,.mm-form .th-fi textarea{background:#fff}
+body[class*="theme-"]:not(.theme-classic) .rt-join::before{background:radial-gradient(circle,rgba(255,255,255,.16),transparent 70%) !important}
+/* 2026-12-10: campaign progress bar got the card's div padding (looked empty); plan button text lost to theme a{color:inherit} */
+.th-camp .th-bar{padding:0 !important;height:8px}
+body[class*="theme-"]:not(.theme-classic) .th-plan .th-btn{color:#fff !important}
+/* 2026-12-10 mobile menu: burger lines were in a row (inline-flex) + header backdrop-filter trapped the fixed slide-in menu inside the header */
+.th-burger{flex-direction:column;justify-content:center;align-items:center}
+@media (max-width:980px){
+  body[class*="theme-"]:not(.theme-classic) header[data-th-header]{backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+}
